@@ -1,0 +1,31 @@
+{
+  "repository": "incursa/openai-guardrails-dotnet",
+  "workflow": ".github/workflows/nuget-release.yml",
+  "job": "construct-nuget",
+  "authors": "Incursa",
+  "packages": [
+    {
+      "id": "Incursa.OpenAI.Guardrails",
+      "project": "src/Incursa.OpenAI.Guardrails/Incursa.OpenAI.Guardrails.csproj",
+      "members": [
+        {
+          "path": "lib/net8.0/Incursa.OpenAI.Guardrails.dll",
+          "framework": "net8.0",
+          "assembly": "Incursa.OpenAI.Guardrails",
+          "role": "library"
+        },
+        {
+          "path": "lib/net10.0/Incursa.OpenAI.Guardrails.dll",
+          "framework": "net10.0",
+          "assembly": "Incursa.OpenAI.Guardrails",
+          "role": "library"
+        }
+      ],
+      "assets": [
+        "LICENSE",
+        "NOTICE.md"
+      ]
+    }
+  ],
+  "repository_id": 1515659641
+}

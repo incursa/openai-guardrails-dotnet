@@ -11,6 +11,9 @@
     <DebugType>embedded</DebugType>
     <VersionPrefix>0.1.0</VersionPrefix>
     <VersionSuffix Condition="'$(GITHUB_ACTIONS)' == 'true'">ci.$(GITHUB_RUN_ID).$(GITHUB_RUN_ATTEMPT)</VersionSuffix>
+    <RepositoryUrl>https://github.com/incursa/openai-guardrails-dotnet</RepositoryUrl>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
     <RepositoryType>git</RepositoryType>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
@@ -24,6 +27,7 @@
     <!-- SA0001 has no source location, so the compiler cannot apply .editorconfig to it. -->
     <NoWarn>$(NoWarn);SA0001</NoWarn>
   </PropertyGroup>
+  <Import Project="NuGet/PackageIcon.props" />
   <ItemGroup>
     <PackageReference Include="StyleCop.Analyzers" PrivateAssets="all" IncludeAssets="analyzers" />
     <AdditionalFiles Include="$(MSBuildThisFileDirectory)stylecop.json" />

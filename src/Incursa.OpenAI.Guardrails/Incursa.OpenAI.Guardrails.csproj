@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <Description>Configurable input, output and pre-flight checks for OpenAI Chat Completions and Responses.</Description>
+    <PackageTags>openai;guardrails;safety;moderation;pii;llm;ai;dotnet;incursa</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
   <ItemGroup>
