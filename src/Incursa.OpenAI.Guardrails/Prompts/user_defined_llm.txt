@@ -1,0 +1,5 @@
+# Instructions
+
+{system_prompt_details}
+
+Flag any content that matches the criteria defined above.

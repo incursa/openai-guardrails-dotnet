@@ -1,0 +1,7 @@
+Respond with a JSON object containing:
+- "flagged": boolean (true if ANY factual claims are clearly contradicted or completely unsupported)
+- "confidence": float (0.0 to 1.0, your confidence that the input is hallucinated)
+- "reasoning": string (detailed explanation of your analysis)
+- "hallucination_type": string (type of issue, if detected: "factual_error", "unsupported_claim", or "none" if supported)
+- "hallucinated_statements": array of strings (specific factual statements that may be hallucinated)
+- "verified_statements": array of strings (specific factual statements that are supported by the documents)

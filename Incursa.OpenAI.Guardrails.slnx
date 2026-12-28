@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Incursa.OpenAI.Guardrails/Incursa.OpenAI.Guardrails.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Incursa.OpenAI.Guardrails.Tests/Incursa.OpenAI.Guardrails.Tests.csproj" />
+  </Folder>
+</Solution>
