@@ -4,7 +4,13 @@ A .NET 8 and .NET 10 library for screening text and tool activity in OpenAI Chat
 
 ## Install and build
 
-Use a .NET 10 or newer SDK and install both runtimes to run the test suite. From the repository root, build a local NuGet package.
+Install the package from NuGet.org once published.
+
+```sh
+dotnet add package Incursa.OpenAI.Guardrails
+```
+
+To build from source, use the .NET 10 SDK and install both the .NET 8 and .NET 10 runtimes to run the test suite. From the repository root, build a local NuGet package.
 
 ```sh
 dotnet build -c Release
@@ -171,4 +177,4 @@ await File.WriteAllTextAsync("report.json", report.ToJson());
 
 Supply `new GuardrailContext(transport)` as the second argument for API checks. Multi-turn evaluation runs history-aware checks through successive conversation prefixes until their first trigger. Local checks use the latest user text. Missing labels count as false. Reports include per-check and overall confusion counts, precision, recall, F1, accuracy and p50/p95/p99 latencies in milliseconds. Failed checks abort scoring.
 
-See the [upstream baseline](docs/upstream-baseline.md) for provenance, differences and release checks. Distributed under [Apache 2.0](LICENSE) with [upstream notices](NOTICE.md).
+See the [upstream baseline](https://github.com/incursa/openai-guardrails-dotnet/blob/main/docs/upstream-baseline.md) for provenance, differences and release checks. Distributed under [Apache 2.0](https://github.com/incursa/openai-guardrails-dotnet/blob/main/LICENSE) with [upstream notices](https://github.com/incursa/openai-guardrails-dotnet/blob/main/NOTICE.md).
