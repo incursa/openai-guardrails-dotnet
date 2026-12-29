@@ -5,7 +5,6 @@ import io
 import json
 from pathlib import Path
 import runpy
-import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -99,22 +98,14 @@ class BatchTests(unittest.TestCase):
         record = self.record("candidate-nuget-123-1", data) | changes
         endpoint = f"repos/{REPO}/actions/artifacts/456"
         responses = {endpoint: json.dumps(record), endpoint + "/zip": data}
-        # Simulate the pending central registration only in offline readback tests.
-        # A new or modified profile still has to match the independently pinned digest.
-        registry = BATCH["VERSION_INPUTS"]
-        registration = {} if BINDING in registry else {BINDING: "package_version"}
-        with (patch.dict(registry, registration),
-              patch.object(BATCH["guard"], "api", side_effect=responses.__getitem__)):
+        with patch.object(BATCH["guard"], "api", side_effect=responses.__getitem__):
             return BATCH["candidate"](PROFILE, self.event, self.env | dict(SOURCE_DIGEST=sha(data)))
 
     def test_central_registration_boundary(self):
         canonical = json.dumps(PROFILE, sort_keys=True, separators=(",", ":")).encode()
         self.assertEqual(sha(canonical), BINDING)
-        if BINDING in BATCH["VERSION_INPUTS"]:
-            self.assertEqual(BATCH["VERSION_INPUTS"][BATCH["digest"](PROFILE)], "package_version")
-        else:
-            with self.assertRaisesRegex(ValueError, "Unreviewed batch ownership record"):
-                BATCH["candidate"](PROFILE, self.event, self.env)
+        self.assertEqual(BATCH["digest"](PROFILE), BINDING)
+        self.assertEqual(BATCH["VERSION_INPUTS"][BINDING], "package_version")
 
     def test_sign_only_is_not_a_promotion(self):
         files = self.prepare()
@@ -128,6 +119,23 @@ class BatchTests(unittest.TestCase):
         self.env.update(SIGN_ONLY="false", PROMOTION="true")
         self.assertEqual(self.readback(self.prepare()), dict(mode="request-signed-promotion", destination="public",
                                                             version=self.version, profile=BINDING))
+
+    def test_readback_rejects_private_source(self):
+        files = self.prepare()
+        self.event["repository"]["private"] = True
+        with self.assertRaisesRegex(ValueError, "Unexpected batch source"):
+            self.readback(files)
+
+    def test_readback_requires_both_mode_inputs_and_a_stable_version(self):
+        files = self.prepare()
+        inputs = self.event["inputs"]
+        for key in ("sign_only", "request_signed_promotion"):
+            with self.subTest(missing=key), patch.dict(inputs), self.assertRaisesRegex(ValueError, "Invalid batch intent"):
+                del inputs[key]
+                self.readback(files)
+        inputs["package_version"] += "-beta"
+        with self.assertRaisesRegex(ValueError, "Invalid batch version"):
+            self.readback(files)
 
     def test_unqualified_bytes_or_intent_cannot_enter_the_batch(self):
         for change in (dict(SIGNED_ONLY="false"), dict(PROMOTION="true"), dict(SIGN_ONLY="false"),
@@ -163,6 +171,12 @@ class BatchTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "ownership"):
             BATCH["candidate"](PROFILE | {"packages": PROFILE["packages"][:-1]}, self.event, self.env)
 
+    def test_archive_rejects_unreviewed_ownership(self):
+        data = archive(self.prepare())
+        profile = PROFILE | {"authors": "Other"}
+        with self.assertRaisesRegex(ValueError, "Unreviewed batch ownership record"):
+            BATCH["check_archive"](data, profile, self.version, "sign-only", self.env | dict(SOURCE_DIGEST=sha(data)))
+
     def test_incomplete_or_substituted_candidate_fails_even_with_new_zip_digest(self):
         files = self.prepare()
         for name in self.files:
@@ -194,6 +208,4 @@ if __name__ == "__main__":
     BatchTests.package_dir = args.packages
     BatchTests.version = args.version
     BatchTests.commit = args.commit
-    if BINDING not in BATCH["VERSION_INPUTS"]:
-        print("Offline fixture only. The reviewed guard blocks promotion pending central registration.", file=sys.stderr)
     unittest.main(argv=[__file__])

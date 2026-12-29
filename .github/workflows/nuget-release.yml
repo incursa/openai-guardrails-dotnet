@@ -134,8 +134,8 @@ jobs:
         run: |
           set -euo pipefail
           sha256sum --check --strict <<'SUMS'
-          d973c121ac349b3bd5c93f6bad8a47ede5f831e36707ff364e8bee8121cee269  .github/signing/producer_guard.py
-          8f2a6a8e749f8fd01024e775a31589f4e220e55522e38b91a32f106aa058e6f1  .github/signing/producer_batch_guard.py
+          e641e498bd6a4c22a21ad2c1afdc3d8c3dd6ee6bd0494004a15c97d370430cd4  .github/signing/producer_guard.py
+          1028bbc6a6111d0c6fa4177ea7bd418746602f64ae9dd59b1c85af6570221fbe  .github/signing/producer_batch_guard.py
           4aca5c5d8df1458a28d0ca2dd8f3e7d0fca31c98b8f10ea46b5158931612231e  .github/signing/producer-profile.json
           SUMS
       - name: Require central registration before constructing a candidate
